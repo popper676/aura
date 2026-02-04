@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Commercial - Business Strategy Consulting</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'padauk': ['Padauk', 'Inter', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'aura': {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Padauk:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===== BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Padauk', 'Inter', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            color: #1a1a1a;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-wrapper.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+            position: relative;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .loader-logo::after {
+            display: none;
+        }
+
+        @keyframes loaderPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 0.7;
+            }
+        }
+
+        .loader-text {
+            margin-top: 24px;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .loader-bar {
+            width: 120px;
+            height: 2px;
+            background: #e5e5e5;
+            margin-top: 16px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar-inner {
+            height: 100%;
+            width: 0%;
+            background: #dc2626;
+            animation: loadBar 2s ease forwards;
+        }
+
+        @keyframes loadBar {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        /* ===== NAVBAR ===== */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #dc2626;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #dc2626;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(30px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            padding: 16px 0;
+            transition: color 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open a:nth-child(1) {
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .mobile-menu.open a:nth-child(2) {
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .mobile-menu.open a:nth-child(3) {
+            transition: all 0.4s ease 0.3s;
+        }
+
+        .mobile-menu.open a:nth-child(4) {
+            transition: all 0.4s ease 0.4s;
+        }
+
+        .mobile-menu.open a:nth-child(5) {
+            transition: all 0.4s ease 0.5s;
+        }
+
+        .mobile-menu a:hover {
+            color: #dc2626;
+        }
+
+        .hamburger {
+            width: 28px;
+            height: 20px;
+            position: relative;
+            cursor: pointer;
+            z-index: 200;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #1a1a1a;
+            position: absolute;
+            left: 0;
+            transition: all 0.35s ease;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 9px;
+        }
+
+        .hamburger span:nth-child(3) {
+            bottom: 0;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg);
+            top: 9px;
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg);
+            bottom: 9px;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(60px, 60px);
+            }
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .hero-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(220, 38, 38, 0.08);
+            top: -10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .hero-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(220, 38, 38, 0.06);
+            bottom: -5%;
+            left: -10%;
+            animation-delay: -5s;
+        }
+
+        .hero-orb-3 {
+            width: 300px;
+            height: 300px;
+            background: rgba(239, 68, 68, 0.05);
+            top: 40%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(15px, 15px) scale(1.02);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #dc2626;
+            font-weight: 600;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title .highlight {
+            position: relative;
+            display: inline-block;
+            color: #dc2626;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(220, 38, 38, 0.15);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .gradient-text-hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #6b7280 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: transparent;
+            color: #1a1a1a;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.04);
+            transform: translateY(-3px);
+        }
+
+        /* ===== STATS ===== */
+        .stat-card {
+            position: relative;
+            padding: 32px;
+            background: white;
+            border: 1px solid #f3f4f6;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #dc2626;
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ===== PROBLEM CARDS ===== */
+        .problem-card {
+            position: relative;
+            background: white;
+            border: 1px solid #f3f4f6;
+            border-radius: 24px;
+            padding: 40px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: linear-gradient(180deg, rgba(220, 38, 38, 0.04) 0%, transparent 100%);
+            transition: height 0.5s ease;
+        }
+
+        .problem-card:hover::before {
+            height: 100%;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(220, 38, 38, 0.12);
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+
+        .problem-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.15));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: all 0.4s ease;
+        }
+
+        .problem-card:hover .problem-icon {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .problem-card:hover .problem-icon i {
+            color: white !important;
+        }
+
+        /* ===== SOLUTION CARDS ===== */
+        .solution-card {
+            position: relative;
+            background: white;
+            border: 1px solid #f3f4f6;
+            border-radius: 24px;
+            padding: 48px 40px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .solution-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .solution-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+
+        .solution-number {
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(220, 38, 38, 0.06);
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+            transition: color 0.4s ease;
+        }
+
+        .solution-card:hover .solution-number {
+            color: rgba(220, 38, 38, 0.12);
+        }
+
+        .solution-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .solution-check i {
+            color: #dc2626;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ===== SOCIAL PROOF ===== */
+        .proof-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proof-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fef2f2 100%);
+        }
+
+        .proof-card {
+            background: white;
+            border: 1px solid #fecaca;
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proof-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.02), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .proof-card:hover::before {
+            opacity: 1;
+        }
+
+        .proof-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(220, 38, 38, 0.1);
+        }
+
+        .proof-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.06), rgba(220, 38, 38, 0.12));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .approach-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 24px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .approach-step:hover {
+            background: rgba(220, 38, 38, 0.03);
+        }
+
+        .approach-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 43px;
+            bottom: -12px;
+            width: 2px;
+            height: 24px;
+            background: linear-gradient(180deg, #fecaca, transparent);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.15));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #dc2626;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .approach-step:hover .step-number {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .about-feature-icon {
+            width: 36px;
+            height: 36px;
+            background: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: radial-gradient(#dc2626 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .cta-feature {
+            text-align: center;
+            padding: 32px 24px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-feature:hover {
+            background: rgba(220, 38, 38, 0.03);
+            transform: translateY(-4px);
+        }
+
+        .cta-feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.15));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-feature:hover .cta-feature-icon {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+        }
+
+        .cta-feature:hover .cta-feature-icon i {
+            color: white !important;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-social {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social:hover {
+            background: #dc2626;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .footer-link {
+            color: #6b7280;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link:hover {
+            color: #dc2626;
+            padding-left: 8px;
+        }
+
+        /* ===== SCROLL PROGRESS BAR ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626);
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 20px 0;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marqueeScroll 30s linear infinite;
+        }
+
+        .marquee-content span {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e5e7eb;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .marquee-content span .diamond {
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            transform: rotate(45deg);
+            opacity: 0.4;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== SECTION DIVIDER ===== */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+        }
+
+        /* ===== FLOATING PARTICLES ===== */
+        .particles-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(220, 38, 38, 0.15);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-mark {
+            font-size: 5rem;
+            line-height: 1;
+            color: rgba(220, 38, 38, 0.15);
+            font-family: Georgia, serif;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .problem-card,
+            .solution-card {
+                padding: 28px;
+            }
+
+            .solution-number {
+                font-size: 4rem;
+            }
+        }
+
+        /* ===== SMOOTH SCROLL ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection color */
+        ::selection {
+            background: rgba(220, 38, 38, 0.15);
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader-wrapper" id="loader">
+        <img src="images/logo.jpeg" class="loader-logo" alt="Loading...">
+        <div class="loader-text">AURA</div>
+        <div class="loader-bar">
+            <div class="loader-bar-inner"></div>
+        </div>
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#problems" onclick="closeMobileMenu()">အခက်အခဲများ</a>
+        <a href="#solutions" onclick="closeMobileMenu()">ဖြေရှင်းနည်းများ</a>
+        <a href="#about" onclick="closeMobileMenu()">ကျွန်တော်တို့အကြောင်း</a>
+        <a href="#contact" onclick="closeMobileMenu()">ဆက်သွယ်ရန်</a>
+        <a href="#contact" class="btn-primary mt-8 text-lg" onclick="closeMobileMenu()">
+            <i class="fas fa-calendar-check"></i>
+            ဆွေးနွေးမှု ရယူရန်
+        </a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full top-0 z-50 nav-glass border-b border-gray-100" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-28">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <img src="images/logo.jpeg" alt="AURA Logo" class="w-24 h-24 object-contain rounded-lg shadow-sm">
+                    <div>
+                        <h1 class="text-xl font-black text-gray-900 tracking-tight">AURA</h1>
+                        <p class="text-[10px] text-gray-500 -mt-1 tracking-[3px] uppercase">commercial</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#problems" class="nav-link text-sm">အခက်အခဲများ</a>
+                    <a href="#solutions" class="nav-link text-sm">ဖြေရှင်းနည်းများ</a>
+                    <a href="#about" class="nav-link text-sm">ကျွန်တော်တို့အကြောင်း</a>
+                    <a href="#contact" class="btn-primary text-sm px-6 py-3">
+                        <i class="fas fa-calendar-check"></i>
+                        ဆွေးနွေးမှု ရယူရန်
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger md:hidden" id="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section pt-28 flex items-center bg-gradient-to-b from-gray-50/80 via-white to-gray-50/50">
+        <!-- Background Effects -->
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="particles-container" id="heroParticles"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative z-10">
+            <div class="max-w-5xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="mb-8 reveal">
+                    <span class="hero-badge">
+                        <span class="dot"></span>
+                        Strategic Business Consulting
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="hero-title mb-8 text-gray-900 reveal stagger-1">
+                    စီးပွားရေးလုပ်တယ်ဆိုတာ<br>
+                    <span class="highlight">ကံစမ်းမဲ</span>
+                    <span class="gradient-text-hero"> နှိုက်နေတာ မဟုတ်ပါ။</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-xl text-gray-500 mb-12 max-w-3xl mx-auto leading-relaxed reveal stagger-2">
+                    သင့်လုပ်ငန်းရဲ့ ဝင်ငွေ၊ စနစ်နဲ့ ဝန်ထမ်းရေးရာ အခက်အခဲတွေကို Aura Commercial နဲ့ လက်တွဲပြီး
+                    <span class="text-gray-900 font-semibold">ဖြေရှင်းလိုက်ပါ။</span>
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal stagger-3">
+                    <a href="#contact" class="btn-primary text-lg px-8 py-4 w-full sm:w-auto">
+                        <i class="fas fa-calendar-check"></i>
+                        အခမဲ့ Discovery Call ရယူမည်
+                    </a>
+                    <a href="#about" class="btn-outline text-lg px-8 py-4 w-full sm:w-auto">
+                        ပိုမိုလေ့လာရန်
+                        <i class="fas fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-20 max-w-3xl mx-auto reveal stagger-4">
+                    <div class="stat-card">
+                        <h3 class="stat-number" data-target="36" data-suffix="K+">0</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-medium">TikTok Followers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-number" data-target="500" data-suffix="+">0</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-medium">Consultation Hours</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-number" data-target="100" data-suffix="%">0</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-medium">Results-Focused</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrapper bg-white border-y border-gray-100">
+        <div class="marquee-content">
+            <span>Strategy <span class="diamond"></span></span>
+            <span>Growth <span class="diamond"></span></span>
+            <span>Leadership <span class="diamond"></span></span>
+            <span>Innovation <span class="diamond"></span></span>
+            <span>Excellence <span class="diamond"></span></span>
+            <span>Systems <span class="diamond"></span></span>
+            <span>Revenue <span class="diamond"></span></span>
+            <span>Culture <span class="diamond"></span></span>
+            <span>Strategy <span class="diamond"></span></span>
+            <span>Growth <span class="diamond"></span></span>
+            <span>Leadership <span class="diamond"></span></span>
+            <span>Innovation <span class="diamond"></span></span>
+            <span>Excellence <span class="diamond"></span></span>
+            <span>Systems <span class="diamond"></span></span>
+            <span>Revenue <span class="diamond"></span></span>
+            <span>Culture <span class="diamond"></span></span>
+        </div>
+    </div>
+
+    <!-- PROBLEM SECTION -->
+    <section id="problems" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-100 rounded-full text-red-600 text-sm font-semibold mb-6 reveal">
+                    <i class="fas fa-exclamation-triangle text-xs"></i>
+                    Common Challenges
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 text-gray-900 reveal stagger-1">
+                    သင်လည်း <span class="text-red-600">ဒီလိုအခြေအနေမျိုး</span><br class="hidden sm:block">
+                    ကြုံနေရပါသလား?
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto reveal stagger-2">
+                    လုပ်ငန်းအများစုက တူညီတဲ့ အခက်အခဲတွေနဲ့ ရင်ဆိုင်နေကြတယ်။ သင်တစ်ယောက်တည်း မဟုတ်ပါ။
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Problem Card 1 -->
+                <div class="problem-card reveal stagger-1">
+                    <div class="problem-icon">
+                        <i class="fas fa-chart-line text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">အရောင်းမတက်ခြင်း</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6">
+                        Marketing စရိတ်တွေသာ သုံးနေရတယ်၊ ရလဒ်က မရေရာဘူး ဖြစ်နေလား?
+                    </p>
+                    <div class="pt-6 border-t border-gray-100">
+                        <span class="inline-flex items-center gap-2 text-red-600 font-semibold text-sm">
+                            <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                            အရေးကြီးသော ပြဿနာ
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Problem Card 2 -->
+                <div class="problem-card reveal stagger-2">
+                    <div class="problem-icon">
+                        <i class="fas fa-users text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">ဝန်ထမ်း ပြဿနာ</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6">
+                        ဝန်ထမ်းတွေ ခဏခဏထွက်၊ ခေါင်းဆောင်မှုအပိုင်း အားနည်းနေသလား?
+                    </p>
+                    <div class="pt-6 border-t border-gray-100">
+                        <span class="inline-flex items-center gap-2 text-red-600 font-semibold text-sm">
+                            <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                            အရေးကြီးသော ပြဿနာ
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Problem Card 3 -->
+                <div class="problem-card reveal stagger-3">
+                    <div class="problem-icon">
+                        <i class="fas fa-cogs text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">စနစ်မကျခြင်း</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6">
+                        CEO ကိုယ်တိုင် ဝင်မလုပ်ရင် မလည်ပတ်နိုင်တဲ့ 'One Man Show' ဖြစ်နေသလား?
+                    </p>
+                    <div class="pt-6 border-t border-gray-100">
+                        <span class="inline-flex items-center gap-2 text-red-600 font-semibold text-sm">
+                            <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                            အရေးကြီးသော ပြဿနာ
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16 reveal">
+                <p class="text-xl text-gray-600">
+                    သိမ်းနေပြီလား? <span class="text-red-600 font-bold">ပိုကောင်းတဲ့နည်းလမ်း ရှိပါတယ်။</span>
+                </p>
+                <div class="mt-6">
+                    <a href="#solutions"
+                        class="inline-flex items-center gap-2 text-red-600 font-semibold hover:gap-4 transition-all">
+                        ဖြေရှင်းနည်းများ ကြည့်ရှုရန်
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section id="solutions" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-100 rounded-full text-red-600 text-sm font-semibold mb-6 reveal">
+                    <i class="fas fa-lightbulb text-xs"></i>
+                    Our Solutions
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 text-gray-900 reveal stagger-1">
+                    Aura မှ သင့်အတွက် <span class="text-red-600">ပေးစွမ်းနိုင်သော</span><br class="hidden sm:block">
+                    ရလဒ်များ
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto reveal stagger-2">
+                    သက်သေပြပြီးသား မဟာဗျူဟာများဖြင့် သင့်လုပ်ငန်းကို ပြောင်းလဲပါ
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="solution-card reveal stagger-1">
+                    <div class="solution-number">01</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900 -mt-4">Strategic Growth</h3>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        ပြိုင်ဘက်ကင်း ဈေးကွက်ကို ရှာဖွေခြင်း - အပြိုင်အဆိုင် မရှိသော Blue Ocean ဈေးကွက်များကို
+                        ရှာဖွေပေးပြီး အခွင့်အလမ်းသစ်များ ဖန်တီးပေးပါတယ်။
+                    </p>
+                    <div class="space-y-4">
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">ဈေးကွက်တွင် အနေအထား သတ်မှတ်ခြင်း</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">ဝင်ငွေအရင်းအမြစ် ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">ပြိုင်ဆိုင်နိုင်စွမ်း တည်ဆောက်ခြင်း</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="solution-card reveal stagger-2">
+                    <div class="solution-number">02</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900 -mt-4">Operational Excellence</h3>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        လူမလိုဘဲ လည်ပတ်နိုင်မယ့် စနစ် တည်ဆောက်ခြင်း - CEO မပါဘဲ ထိရောက်စွာ လည်ပတ်နိုင်မယ့် လုပ်ငန်းတစ်ခု
+                        တည်ဆောက်ပေးပါတယ်။
+                    </p>
+                    <div class="space-y-4">
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">လုပ်ငန်းစဉ် စာရွက်စာတမ်းများ နှင့် SOPs</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">အလိုအလျောက် စနစ် အကောင်အထည်ဖော်ခြင်း</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">စွမ်းဆောင်ရည် တိုင်းတာမှု နှင့် KPIs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="solution-card reveal stagger-3">
+                    <div class="solution-number">03</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900 -mt-4">Leadership Mastery</h3>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        သာမန်ဝန်ထမ်းမှ ထူးချွန်ခေါင်းဆောင်သို့ - ကိုယ့်ဘာသာကိုယ် စီမံခန့်ခွဲနိုင်တဲ့ အဖွဲ့တစ်ခု
+                        တည်ဆောက်ပြီး ရှင်းလင်းတဲ့ မျှော်မှန်းချက်နဲ့ ခိုင်မာတဲ့ ယဉ်ကျေးမှု ဖန်တီးပေးပါတယ်။
+                    </p>
+                    <div class="space-y-4">
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">ခေါင်းဆောင်မှု ဖွံ့ဖြိုးတိုးတက်ရေး အစီအစဉ်များ</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">အဖွဲ့ညီညွတ်မှု နှင့် ယဉ်ကျေးမှု</span>
+                        </div>
+                        <div class="solution-check">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="text-gray-600">တာဝန်ခံမှု မူဘောင်များ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF SECTION -->
+    <section class="proof-section py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white relative">
+        <div class="proof-bg"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-100 rounded-full text-red-600 text-sm font-semibold mb-6 reveal">
+                    <i class="fas fa-trophy text-xs"></i>
+                    Social Proof
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 text-gray-900 reveal stagger-1">
+                    မြန်မာနိုင်ငံရှိ <span class="text-red-600">Next Gen<br class="hidden sm:block">
+                        လုပ်ငန်းရှင်များ၏</span> ယုံကြည်မှု
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+                <div class="proof-card reveal stagger-1">
+                    <div class="proof-icon">
+                        <i class="fab fa-tiktok text-red-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-5xl font-black text-gray-900 mb-2 font-inter" data-target="36000" data-suffix="+">
+                        36,000+</h3>
+                    <p class="text-gray-700 font-semibold mb-2">TikTok Followers</p>
+                    <p class="text-sm text-gray-500">စီးပွားရေး သင်ယူသူများ၏ ကြီးထွားလာသော အသိုက်အဝန်း</p>
+                </div>
+
+                <div class="proof-card reveal stagger-2">
+                    <div class="proof-icon">
+                        <i class="fas fa-handshake text-red-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-5xl font-black text-gray-900 mb-2 font-inter" data-target="500" data-suffix="+">500+
+                    </h3>
+                    <p class="text-gray-700 font-semibold mb-2">မဟာဗျူဟာ နာရီပေါင်းများစွာ</p>
+                    <p class="text-sm text-gray-500">လေ့လာဆွေးနွေးမှု အစည်းအဝေးများ ပေးအပ်ခဲ့ပြီး</p>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <div class="relative bg-white border border-gray-100 rounded-3xl p-10 md:p-12 shadow-sm">
+                    <div class="quote-mark absolute top-4 left-8">&ldquo;</div>
+                    <blockquote class="text-xl text-gray-600 italic leading-relaxed relative z-10 pt-8">
+                        ကျွန်တော်တို့က သီအိုရီ သင်တန်းတွေ သက်သက် မဟုတ်ပါဘူး။ မြန်မာလုပ်ငန်းတွေအတွက် တိုင်းတာနိုင်တဲ့
+                        ရလဒ်တွေ ရှိစေမယ့် နည်းဗျူဟာတွေကို အကောင်အထည်ဖော်ပေးပါတယ်။
+                    </blockquote>
+                    <div class="mt-6 flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">A</span>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-gray-900 font-bold text-sm">Aura Commercial Team</p>
+                            <p class="text-gray-500 text-xs">Strategic Consulting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+                <!-- Left Content -->
+                <div class="reveal-left">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-100 rounded-full text-red-600 text-sm font-semibold mb-8">
+                        <i class="fas fa-info-circle text-xs"></i>
+                        Aura Commercial အကြောင်း
+                    </span>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-8 leading-tight text-gray-900">
+                        ကျွန်တော်တို့က<br>
+                        <span class="text-red-600">သင်တန်းဆရာ</span> သက်သက် မဟုတ်ပါ။<br>
+                        <span class="gradient-text-hero">မဟာဗျူဟာ မိတ်ဖက်</span> ပါ။
+                    </h2>
+
+                    <p class="text-gray-500 text-lg leading-relaxed mb-6">
+                        ကမ္ဘာ့အဆင့်မီ Framework များကို မြန်မာ့စီးပွားရေး အခင်းအကျင်းနှင့် ကိုက်ညီအောင်
+                        ပေါင်းစပ်အသုံးပြုပါသည်။
+                    </p>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-10">
+                        သင်က အရွယ်တိုးချဲ့နေတာဖြစ်စေ၊ ပျက်စီးနေတဲ့ စနစ်တွေကို ပြင်နေတာဖြစ်စေ၊ ကျွန်တော်တို့က
+                        သင်အောင်မြင်ဖို့ လိုအပ်တဲ့ မဟာဗျူဟာဆိုင်ရာ ရှင်းလင်းမှုနဲ့ လမ်းပြမြေပုံကို ပေးပါတယ်။
+                    </p>
+
+                    <div class="space-y-2">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-900 font-bold text-sm mb-1">သက်သေပြပြီးသား Framework များ</h4>
+                                <p class="text-gray-500 text-sm">ကမ္ဘာ့ လုပ်ငန်းခေါင်းဆောင်များထံမှ စမ်းသပ်ပြီးသား
+                                    နည်းဗျူဟာများ</p>
+                            </div>
+                        </div>
+
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-900 font-bold text-sm mb-1">ဒေသဆိုင်ရာ ကျွမ်းကျင်မှု</h4>
+                                <p class="text-gray-500 text-sm">မြန်မာနိုင်ငံ စီးပွားရေး အခြေအနေကို နက်နဲစွာ
+                                    နားလည်ခြင်း</p>
+                            </div>
+                        </div>
+
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-900 font-bold text-sm mb-1">လက်တွေ့ အကောင်အထည်ဖော်ခြင်း</h4>
+                                <p class="text-gray-500 text-sm">အကြံပေးရုံမကဘဲ သင့်နဲ့အတူ လုပ်ဆောင်ပေးခြင်း</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Approach Steps -->
+                <div class="reveal-right">
+                    <div class="bg-white border border-gray-100 rounded-3xl p-8 lg:p-10 shadow-sm">
+                        <h3 class="text-2xl font-black mb-8 text-gray-900">ကျွန်တော်တို့၏ ချဉ်းကပ်နည်း</h3>
+
+                        <div class="space-y-6">
+                            <div class="approach-step">
+                                <div class="step-number">1</div>
+                                <div>
+                                    <h4 class="text-gray-900 font-bold mb-1">ရှာဖွေခြင်း</h4>
+                                    <p class="text-gray-500 text-sm">သင့်လုပ်ငန်း အခက်အခဲများကို နက်နဲစွာ လေ့လာခြင်း</p>
+                                </div>
+                            </div>
+
+                            <div class="approach-step">
+                                <div class="step-number">2</div>
+                                <div>
+                                    <h4 class="text-gray-900 font-bold mb-1">မဟာဗျူဟာ</h4>
+                                    <p class="text-gray-500 text-sm">ရေရှည်တည်တံ့မှုအတွက် စိတ်ကြိုက်လမ်းပြမြေပုံ</p>
+                                </div>
+                            </div>
+
+                            <div class="approach-step">
+                                <div class="step-number">3</div>
+                                <div>
+                                    <h4 class="text-gray-900 font-bold mb-1">အကောင်အထည်ဖော်ခြင်း</h4>
+                                    <p class="text-gray-500 text-sm">သင့်အဖွဲ့နှင့် လက်တွေ့ လုပ်ဆောင်ခြင်း</p>
+                                </div>
+                            </div>
+
+                            <div class="approach-step">
+                                <div class="step-number">4</div>
+                                <div>
+                                    <h4 class="text-gray-900 font-bold mb-1">ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း</h4>
+                                    <p class="text-gray-500 text-sm">အဆက်မပြတ် တိုးတက်မှုနှင့် အရွယ်တိုးချဲ့ခြင်း</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / CONTACT SECTION -->
+    <section id="contact" class="cta-section py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white relative">
+        <div class="cta-bg-pattern"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-100 rounded-full text-red-600 text-sm font-semibold mb-8 reveal">
+                <i class="fas fa-paper-plane text-xs"></i>
+                Get Started
+            </span>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 text-gray-900 reveal stagger-1">
+                သင့်လုပ်ငန်းကို<br>
+                <span class="text-red-600">Next Level</span> ပို့ဆောင်ဖို့<br>
+                အဆင်သင့်ဖြစ်ပြီလား?
+            </h2>
+
+            <p class="text-gray-500 text-lg sm:text-xl mb-12 leading-relaxed max-w-2xl mx-auto reveal stagger-2">
+                မှန်းဆတာကို ရပ်လိုက်ပါ။ မဟာဗျူဟာ စတင်လုပ်ဆောင်ပါ။ အခမဲ့ Discovery Call ကို ယူပြီး သင့်ရဲ့ တိုးတက်မှု
+                လမ်းပြမြေပုံကို အတူတကွ တည်ဆောက်ကြရအောင်။
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal stagger-3">
+                <a href="https://t.me/auracommercial" target="_blank"
+                    class="btn-primary text-lg px-10 py-5 w-full sm:w-auto">
+                    <i class="fas fa-calendar-check"></i>
+                    အခုပဲ ဆွေးနွေးမှု ရယူမယ်
+                </a>
+                <a href="https://t.me/auracommercial" target="_blank"
+                    class="btn-outline text-lg px-10 py-5 w-full sm:w-auto border-red-200 text-red-600 hover:bg-red-50">
+                    <i class="fab fa-telegram"></i>
+                    Telegram Community
+                </a>
+            </div>
+
+            <!-- CTA Features -->
+            <div class="grid md:grid-cols-3 gap-6 mt-20 pt-16 border-t border-gray-100 reveal stagger-4">
+                <div class="cta-feature">
+                    <div class="cta-feature-icon">
+                        <i class="fas fa-rocket text-red-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-gray-900 font-bold mb-2">မြန်ဆန်သော ရလဒ်များ</h4>
+                    <p class="text-gray-500 text-sm">၉၀ ရက်အတွင်း တိုင်းတာနိုင်သော တိုးတက်မှုများ</p>
+                </div>
+                <div class="cta-feature">
+                    <div class="cta-feature-icon">
+                        <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-gray-900 font-bold mb-2">စိတ်ချရသော</h4>
+                    <p class="text-gray-500 text-sm">ရေရှည် စာချုပ်မလိုပါ၊ ရလဒ်သက်သက်ပါပဲ</p>
+                </div>
+                <div class="cta-feature">
+                    <div class="cta-feature-icon">
+                        <i class="fas fa-users text-red-600 text-xl"></i>
+                    </div>
+                    <h4 class="text-gray-900 font-bold mb-2">အဆက်မပြတ် ပံ့ပိုးမှု</h4>
+                    <p class="text-gray-500 text-sm">ကျွန်တော်တို့၏ အသ���ုက်အဝန်းနှင့် အရင်းအမြစ်များ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-50 border-t border-gray-100 pt-16 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="images/logo.jpeg" alt="AURA Logo"
+                            class="w-24 h-24 object-contain rounded-lg shadow-sm">
+                        <div>
+                            <h1 class="text-xl font-black text-gray-900 tracking-tight">AURA</h1>
+                            <p class="text-[10px] text-gray-500 -mt-1 tracking-[3px] uppercase">commercial</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-sm mb-6">
+                        မြန်မာနိုင်ငံ၏ နောက်မျိုးဆက် လုပ်ငန်းရှင်များအတွက် မဟာဗျူဟာဆိုင်ရာ စီးပွားရေး အကြံဉာဏ်ပေး
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://www.tiktok.com/@auracommercial" target="_blank" class="footer-social">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://t.me/auracommercial" target="_blank" class="footer-social">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://facebook.com/auracommercial" target="_blank" class="footer-social">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-gray-900 font-bold text-sm mb-6 uppercase tracking-wider">Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#problems" class="footer-link text-sm">အခက်အခဲများ</a></li>
+                        <li><a href="#solutions" class="footer-link text-sm">ဖြေရှင်းနည်းများ</a></li>
+                        <li><a href="#about" class="footer-link text-sm">ကျွန်တော်တို့အကြောင်း</a></li>
+                        <li><a href="#contact" class="footer-link text-sm">ဆက်သွယ်ရန်</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-gray-900 font-bold text-sm mb-6 uppercase tracking-wider">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-500 text-sm">
+                            <i class="fab fa-telegram text-red-600"></i>
+                            @auracommercial
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-500 text-sm">
+                            <i class="fab fa-tiktok text-red-600"></i>
+                            @auracommercial
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-500 text-sm">
+                            <i class="fab fa-facebook text-red-600"></i>
+                            Aura Commercial
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-divider mb-8"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-xs">
+                <p>&copy; 2026 Aura Commercial. All rights reserved.</p>
+                <p>မြန်မာ့စီးပွားရေး အနာဂတ်ကို တစ်ဆင့်ချင်း တည်ဆောက်နေပါသည်။</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up text-gray-600"></i>
+    </button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('loaded');
+                document.body.style.overflow = 'auto';
+            }, 2200);
+        });
+
+        // ===== SCROLL PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        function toggleMobileMenu() {
+            document.getElementById('hamburger').classList.toggle('active');
+            document.getElementById('mobileMenu').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : 'auto';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('hamburger').classList.remove('active');
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const suffix = el.dataset.suffix || '';
+                    let current = 0;
+                    const increment = target / 60;
+                    const duration = 2000;
+                    const stepTime = duration / 60;
+
+                    const counter = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(counter);
+                        }
+                        el.textContent = Math.floor(current).toLocaleString() + suffix;
+                    }, stepTime);
+
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ===== HERO PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('heroParticles');
+            const count = window.innerWidth > 768 ? 20 : 8;
+
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== PARALLAX ORBS =====
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.hero-orb').forEach((orb, i) => {
+                const speed = (i + 1) * 0.03;
+                orb.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+        });
+    </script>
+</body>
+
+</html>

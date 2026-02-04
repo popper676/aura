@@ -1,0 +1,18 @@
+{
+  "name": "aura-commercial-website-v2",
+  "version": "1.0.0",
+  "description": "Aura Commercial - Business Strategy Consulting Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000 --no-browser",
+    "start": "live-server --port=3000",
+    "preview": "live-server --port=5000 --no-browser"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
